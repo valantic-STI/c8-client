@@ -42,7 +42,6 @@ test_camunda_library:
       when: on_success
   before_script:
     - !reference [ .poetry_setup_template, before_script ]
-    - cd "${WORKSPACE}/camunda_8_client_library"
   script:
     - poetry install --with dev
     - poetry run pytest --junitxml=c8-library-test-report.xml
@@ -61,7 +60,6 @@ test_camunda_library:
   stage: build
   before_script:
     - !reference [ .poetry_setup_template, before_script ]
-    - cd "${WORKSPACE}/camunda_8_client_library"
     - C8_LIBRARY_VERSION=$(poetry version --short)
     - !reference [ .configure_artifact_repository, before_script ]
   script:
