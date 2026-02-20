@@ -83,7 +83,7 @@ publish_c8_client_pypi:
     # Only publish on main branch and if changes were detected. Can be triggered manually on any branch
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
       changes:
-        - camunda_8_client_library/**/*
+        - src/**/*
         - pyproject.toml
     - if: '$CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH'
       when: manual
@@ -113,6 +113,9 @@ publish_c8_client_gitlab:
   rules:
     # Only publish on main branch and if changes were detected. Can be triggered manually on any branch
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+      changes:
+        - src/**/*
+        - pyproject.toml
     - if: '$CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH'
       when: manual
       allow_failure: true
