@@ -127,6 +127,6 @@ push_to_github:
     - apk add --no-cache git
   script:
     - git remote add github https://${GITHUB_TOKEN}@github.com/valantic-STI/c8-client.git || true
-    - git push github HEAD:main
+    - git push github HEAD:refs/heads/main
   rules:
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
