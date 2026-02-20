@@ -11,6 +11,7 @@ variables:
 stages:
   - test
   - build
+  - deploy
 
 .poetry_setup_template:
   before_script:
@@ -48,9 +49,9 @@ test_camunda_library:
   artifacts:
     when: always
     paths:
-      - ./camunda_8_client_library/c8-library-test-report.xml
+      - ./c8-library-test-report.xml
     reports:
-      junit: ./camunda_8_client_library/c8-library-test-report.xml
+      junit: ./c8-library-test-report.xml
     expire_in: "14 days"
 
 
@@ -81,6 +82,9 @@ publish_c8_client_pypi:
   rules:
     # Only publish on main branch and if changes were detected. Can be triggered manually on any branch
     - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
+      changes:
+        - camunda_8_client_library/**/*
+        - pyproject.toml
     - if: '$CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH'
       when: manual
       allow_failure: true
@@ -112,3 +116,11 @@ publish_c8_client_gitlab:
     - if: '$CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH'
       when: manual
       allow_failure: true
+
+push_to_github:
+  stage: deploy
+  script:
+    - git remote add github https://${GITHUB_TOKEN}@github.com/valantic-STI/c8-client.git || true
+    - git push github HEAD:main
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH'
